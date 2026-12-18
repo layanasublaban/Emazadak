@@ -29,11 +29,11 @@ export function HomeMapBanner() {
 
   const [i, setI] = useState(0)
   useEffect(() => {
+    if (live.length === 0) return
     const id = setInterval(() => setI((v) => (v + 1) % live.length), 4000)
     return () => clearInterval(id)
   }, [live.length])
-  const spotlight = live[i]
-  const sl = auction(spotlight)
+  const spotlight = live.length > 0 ? live[i % live.length] : undefined
 
   return (
     <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-[#1c5a4b] to-[#0f342b] text-white shadow-[0_20px_50px_rgba(25,75,63,0.35)]">
@@ -100,14 +100,16 @@ export function HomeMapBanner() {
           </svg>
 
           {/* live spotlight card */}
-          <Link to={`/auctions/${spotlight.id}`} key={spotlight.id} className="animate-float absolute end-0 bottom-2 flex w-[230px] items-center gap-3 rounded-2xl bg-white p-2.5 text-ink shadow-[0_12px_30px_rgba(0,0,0,0.35)] sm:-end-2">
-            <PropertyImage src={spotlight.image} alt="" className="size-14 shrink-0 rounded-xl" />
-            <span className="min-w-0">
-              <span className="flex items-center gap-1.5 text-[10px] font-bold text-red-600"><LiveDot size={7} /> {t('LIVE')}</span>
-              <span className="block truncate text-xs font-semibold">{sl.title}</span>
-              <span className="block text-xs font-semibold text-brand">{formatMoney(spotlight.currentBid)} <span className="font-normal text-icon">JOD</span></span>
-            </span>
-          </Link>
+          {spotlight && (
+            <Link to={`/auctions/${spotlight.id}`} key={spotlight.id} className="animate-float absolute end-0 bottom-2 flex w-[230px] items-center gap-3 rounded-2xl bg-white p-2.5 text-ink shadow-[0_12px_30px_rgba(0,0,0,0.35)] sm:-end-2">
+              <PropertyImage src={spotlight.image} alt="" className="size-14 shrink-0 rounded-xl" />
+              <span className="min-w-0">
+                <span className="flex items-center gap-1.5 text-[10px] font-bold text-red-600"><LiveDot size={7} /> {t('LIVE')}</span>
+                <span className="block truncate text-xs font-semibold">{auction(spotlight).title}</span>
+                <span className="block text-xs font-semibold text-brand">{formatMoney(spotlight.currentBid)} <span className="font-normal text-icon">JOD</span></span>
+              </span>
+            </Link>
+          )}
         </div>
       </div>
     </section>
