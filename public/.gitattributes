@@ -1,2 +1,20 @@
 # AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+
+# These existing images are stored directly in Git, not as LFS pointers.
+images/ads/ad-1.jpg -filter -diff -merge -text
+images/ads/ad-2.jpg -filter -diff -merge -text
+images/ads/ad-3.jpg -filter -diff -merge -text
+images/ads/ad-4.jpg -filter -diff -merge -text
+images/ads/ad-5.jpg -filter -diff -merge -text
+images/auth/app.jpg -filter -diff -merge -text
+images/auth/signin.jpg -filter -diff -merge -text
+images/auth/signup.jpg -filter -diff -merge -text
+images/hero-buildings.jpg -filter -diff -merge -text
+images/logo-footer.png -filter -diff -merge -text
+images/logo.png -filter -diff -merge -text
+images/properties/aerial-villa.jpg -filter -diff -merge -text
+images/properties/house-landscape.jpg -filter -diff -merge -text
+images/properties/modern-home-dusk.jpg -filter -diff -merge -text
+images/properties/modern-villa-pool.jpg -filter -diff -merge -text
+images/properties/valley-mountains.jpg -filter -diff -merge -text

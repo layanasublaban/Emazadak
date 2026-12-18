@@ -83,7 +83,7 @@ export default function MapPage({ route }: { route: string }) {
             <GoogleMap className="h-[420px] sm:h-[560px]" pins={pins} selectedId={hoverId} onSelect={(id) => navigate(`/auctions/${id}`)} />
           ) : (
             <>
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('Map of Jordan with auction locations')} className="mx-auto h-auto max-h-[620px] w-full" dir="ltr">
+              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('Map of Jordan with auction locations')} className="mx-auto h-auto max-h-[620px] w-full" direction="ltr">
                 <path d={path(OUTLINE)} fill="#f7f4ea" stroke="#316c5e" strokeWidth={view === 'jordan' ? 1.5 : 3} strokeLinejoin="round" />
                 <path d={path(DEAD_SEA)} fill="#a8d3e6" stroke="#7fb6cf" />
                 {CITIES.filter((c) => view === 'amman' || ['Petra', 'Karak'].includes(c.n)).map((c) => {
