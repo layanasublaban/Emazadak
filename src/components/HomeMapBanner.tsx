@@ -69,7 +69,7 @@ export function HomeMapBanner() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[520px]">
-          <svg viewBox={`0 0 ${VIEW.W} ${VIEW.H}`} role="img" aria-label={t('Map of Jordan with auction locations')} className="h-auto w-full" dir="ltr">
+          <svg viewBox={`0 0 ${VIEW.W} ${VIEW.H}`} role="img" aria-label={t('Map of Jordan with auction locations')} className="h-auto w-full" direction="ltr">
             <defs>
               <linearGradient id="mb-land" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0.2" />
